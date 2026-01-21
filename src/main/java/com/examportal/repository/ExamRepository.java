@@ -1,0 +1,12 @@
+package com.examportal.repository;
+
+import com.examportal.model.Exam;
+import com.examportal.model.User;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import java.util.List;
+
+public interface ExamRepository extends JpaRepository<Exam, Long> {
+
+    List<Exam> findByCreatedBy(User admin);
+}
